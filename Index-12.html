@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAT ZONE CASINO SHOP 🎰</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --dark:#070709;
+  --panel:#0f0f13;
+  --panel2:#15151b;
+  --red:#e11d2e;
+  --red2:#ff3b4e;
+  --text:#f1f1f3;
+  --muted:#8a8a94;
+  --border:rgba(225,29,46,.22);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  font-family:'Vazirmatn',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  line-height:1.9;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(225,29,46,.18), transparent 45%),
+    radial-gradient(circle at 88% 88%, rgba(225,29,46,.14), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255,59,78,.05), transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ===== خط نئونی بالای صفحه ===== */
+.top-line{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:50;
+  background:linear-gradient(90deg,transparent,var(--red),var(--red2),var(--red),transparent);
+  box-shadow:0 0 18px var(--red2);
+  animation:slide 3s linear infinite;
+  background-size:200% 100%;
+}
+@keyframes slide{0%{background-position:0% 0}100%{background-position:200% 0}}
+
+/* ===== هدر ===== */
+.header{
+  position:relative;z-index:2;
+  text-align:center;
+  padding:42px 18px 28px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg, rgba(225,29,46,.10), transparent);
+}
+.header .logo{
+  font-size:44px;display:inline-block;
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);filter:drop-shadow(0 0 14px rgba(225,29,46,.6));}
+  50%{transform:scale(1.1);filter:drop-shadow(0 0 30px rgba(225,29,46,1));}
+}
+.header h1{
+  font-size:clamp(21px,5.2vw,36px);
+  font-weight:800;letter-spacing:1.5px;margin-top:4px;color:#fff;
+  text-shadow:0 0 26px rgba(225,29,46,.75), 0 0 60px rgba(225,29,46,.35);
+}
+.header h1 span{color:var(--red2);}
+.header .sub{
+  color:var(--muted);font-size:13px;letter-spacing:3px;margin-top:6px;
+}
+
+/* ===== لایوت ===== */
+.layout{
+  position:relative;z-index:2;
+  max-width:1180px;margin:0 auto;
+  padding:26px 16px 70px;
+  display:grid;
+  grid-template-columns:1fr 380px;
+  gap:22px;align-items:start;
+}
+@media(max-width:940px){
+  .layout{grid-template-columns:1fr;}
+  .order-panel{position:static !important;}
+}
+
+/* ===== تیتر بخش ===== */
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  font-size:16px;font-weight:800;margin-bottom:14px;
+}
+.section-title::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,var(--red),transparent);
+}
+
+/* ===== گرید محصولات ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+  gap:14px;
+}
+
+.card{
+  position:relative;
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px 14px 14px;
+  display:flex;flex-direction:column;gap:12px;
+  overflow:hidden;
+  transition:.28s;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 100% 0%, rgba(225,29,46,.18), transparent 60%);
+  opacity:0;transition:.3s;pointer-events:none;
+}
+.card:hover{
+  border-color:rgba(225,29,46,.6);
+  transform:translateY(-4px);
+  box-shadow:0 14px 38px rgba(225,29,46,.2), inset 0 0 0 1px rgba(225,29,46,.12);
+}
+.card:hover::before{opacity:1;}
+
+.badge{
+  position:absolute;top:10px;left:10px;
+  font-size:10px;font-weight:800;padding:2px 9px;
+  border-radius:999px;background:var(--red);color:#fff;
+  box-shadow:0 0 16px rgba(225,29,46,.7);
+  z-index:2;
+}
+
+.card-top{display:flex;align-items:center;gap:10px;}
+.card-icon{
+  width:46px;height:46px;flex:0 0 46px;
+  display:grid;place-items:center;font-size:23px;
+  border-radius:13px;
+  background:linear-gradient(145deg, rgba(225,29,46,.28), rgba(225,29,46,.06));
+  border:1px solid rgba(225,29,46,.38);
+  box-shadow:inset 0 0 20px rgba(225,29,46,.25);
+}
+.card-name{font-size:14.5px;font-weight:700;line-height:1.5;}
+.card-unit{display:block;font-size:11px;color:var(--muted);font-weight:400;}
+
+.price-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.price-old{
+  color:var(--muted);text-decoration:line-through;
+  font-size:13px;text-decoration-color:var(--red);
+}
+.price-new{
+  color:var(--red2);font-weight:800;font-size:18px;
+  text-shadow:0 0 18px rgba(255,59,78,.55);
+}
+.price-new small{font-size:11px;font-weight:500;color:#c9c9d1;text-shadow:none;}
+
+.card-foot{display:flex;align-items:center;gap:8px;margin-top:auto;}
+
+/* ===== استپر ===== */
+.stepper{
+  display:flex;align-items:center;
+  background:#0b0b0e;
+  border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  flex:0 0 auto;
+}
+.stepper button{
+  width:34px;height:34px;background:transparent;border:none;
+  color:var(--red2);font-size:18px;font-weight:800;
+  cursor:pointer;transition:.2s;font-family:inherit;line-height:1;
+}
+.stepper button:hover{background:rgba(225,29,46,.2);}
+.stepper input{
+  width:46px;height:34px;text-align:center;
+  background:transparent;border:none;color:#fff;
+  font-family:inherit;font-weight:800;font-size:14px;outline:none;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.stepper input[type=number]{-moz-appearance:textfield;}
+
+.btn-add{
+  flex:1;height:36px;border-radius:12px;
+  border:1px solid rgba(225,29,46,.55);
+  background:linear-gradient(135deg,var(--red2),#a30f1c);
+  color:#fff;font-family:inherit;font-weight:800;font-size:13px;
+  cursor:pointer;transition:.25s;
+  box-shadow:0 5px 20px rgba(225,29,46,.35);
+}
+.btn-add:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(225,29,46,.55);}
+.btn-add:active{transform:scale(.96);}
+
+/* ===== پنل سفارش ===== */
+.order-panel{
+  position:sticky;top:18px;
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--border);
+  border-radius:18px;padding:18px;
+  display:flex;flex-direction:column;gap:13px;
+  box-shadow:0 20px 55px rgba(0,0,0,.65), inset 0 0 0 1px rgba(225,29,46,.06);
+}
+.order-panel h2{
+  font-size:15.5px;font-weight:800;
+  display:flex;align-items:center;gap:8px;
+  padding-bottom:12px;
+  border-bottom:1px dashed rgba(225,29,46,.35);
+}
+
+.order-list{display:flex;flex-direction:column;gap:8px;max-height:290px;overflow-y:auto;padding-left:3px;}
+.order-list::-webkit-scrollbar{width:5px;}
+.order-list::-webkit-scrollbar-thumb{background:var(--red);border-radius:99px;}
+
+.order-item{
+  display:flex;align-items:center;gap:8px;
+  background:#0c0c10;
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;padding:8px 9px;
+  animation:slideIn .3s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:none;}}
+.oi-icon{font-size:16px;flex:0 0 auto;}
+.oi-info{flex:1;min-width:0;}
+.oi-name{
+  font-size:12.5px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.oi-price{font-size:11px;color:var(--red2);font-weight:800;}
+.order-item .stepper button{width:26px;height:26px;font-size:15px;}
+.order-item .stepper input{width:34px;height:26px;font-size:12px;}
+.oi-del{
+  background:transparent;border:none;color:#6b6b76;
+  cursor:pointer;font-size:14px;transition:.2s;
+  width:22px;height:22px;border-radius:6px;flex:0 0 auto;
+}
+.oi-del:hover{color:#fff;background:var(--red);}
+
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;}
+
+/* ===== باکس کپی ===== */
+.copy-hint{
+  font-size:11.5px;color:var(--muted);
+  display:flex;align-items:center;gap:6px;
+  margin-bottom:-6px;
+}
+.copy-box{
+  background:#0a0a0d;
+  border:1px dashed rgba(225,29,46,.45);
+  border-radius:13px;
+  padding:12px;
+  font-size:11.8px;line-height:2.05;
+  color:#d7d7de;
+  white-space:pre-wrap;word-break:break-word;
+  cursor:pointer;transition:.25s;
+  max-height:190px;overflow-y:auto;
+  user-select:none;
+}
+.copy-box::-webkit-scrollbar{width:5px;}
+.copy-box::-webkit-scrollbar-thumb{background:rgba(225,29,46,.6);border-radius:99px;}
+.copy-box:hover{
+  border-color:var(--red2);
+  background:#0d0d12;
+  box-shadow:inset 0 0 24px rgba(225,29,46,.16);
+}
+.copy-box.copied{
+  border-color:#22c55e;border-style:solid;
+  box-shadow:inset 0 0 26px rgba(34,197,94,.22);
+  color:#c9f7d6;
+}
+.copy-box.placeholder{color:#55555f;text-align:center;cursor:default;}
+
+/* ===== مجموع ===== */
+.total-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;border-radius:13px;
+  background:linear-gradient(90deg, rgba(225,29,46,.18), rgba(225,29,46,.04));
+  border:1px solid rgba(225,29,46,.35);
+  font-weight:800;font-size:13.5px;
+}
+.total-row .t-price{
+  color:var(--red2);font-size:17px;
+  text-shadow:0 0 18px rgba(255,59,78,.6);
+}
+
+/* ===== دکمه‌ها ===== */
+.btn-copy,.btn-send{
+  width:100%;border-radius:14px;padding:13px;
+  font-family:inherit;font-weight:800;font-size:14px;
+  cursor:pointer;transition:.25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-copy{
+  background:#15151b;color:#fff;
+  border:1px solid rgba(225,29,46,.45);
+}
+.btn-copy:hover{background:rgba(225,29,46,.16);border-color:var(--red2);transform:translateY(-2px);}
+.btn-send{
+  background:linear-gradient(135deg,var(--red2),#9c0d1a);
+  border:none;color:#fff;
+  box-shadow:0 9px 28px rgba(225,29,46,.45);
+}
+.btn-send:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(225,29,46,.65);}
+.btn-send:active{transform:scale(.97);}
+.btn-send:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* ===== فوتر ===== */
+.footer{
+  position:relative;z-index:2;
+  text-align:center;padding:22px 16px 34px;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:12.5px;
+  background:linear-gradient(0deg, rgba(225,29,46,.08), transparent);
+}
+.footer a{color:var(--red2);text-decoration:none;font-weight:700;}
+.footer a:hover{text-shadow:0 0 14px var(--red2);}
+
+/* ===== توست ===== */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translate(-50%,140%);
+  background:linear-gradient(135deg,var(--red2),#8e0e19);
+  color:#fff;padding:11px 24px;border-radius:999px;
+  font-weight:800;font-size:13px;z-index:99;
+  box-shadow:0 12px 34px rgba(225,29,46,.55);
+  transition:transform .38s cubic-bezier(.2,1.4,.5,1);
+  white-space:nowrap;
+}
+.toast.show{transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+
+<div class="top-line"></div>
+
+<header class="header">
+  <div class="logo">🎰</div>
+  <h1>CHAT ZONE <span>CASINO</span> SHOP</h1>
+  <p class="sub">◈ ━━━ Chat Zone ━━━ ◈</p>
+</header>
+
+<main class="layout">
+  <section class="products">
+    <div class="section-title"><span>🎁 محصولات کازینو</span></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <aside class="order-panel">
+    <h2>🧾 لیست سفارشات شما</h2>
+    <div class="order-list" id="orderList"></div>
+
+    <div class="total-row">
+      <span>💰 مجموع کل</span>
+      <span class="t-price" id="totalPrice">0 تومان</span>
+    </div>
+
+    <div class="copy-hint">👆 روی متن زیر بزن تا کپی بشه</div>
+    <div class="copy-box placeholder" id="copyBox">— هنوز سفارشی نداری —</div>
+
+    <button class="btn-copy" id="copyBtn">📋 کپی لیست سفارش</button>
+    <button class="btn-send" id="sendBtn">🚀 ارسال به فروشنده</button>
+  </aside>
+</main>
+
+<footer class="footer">
+  پشتیبانی و سازنده: <a href="https://rubika.ir/gumbrix" target="_blank">@gumbrix</a>
+  <br>◈ ━━━ Chat Zone ━━━ ◈
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= داده محصولات ================= */
+const PRODUCTS = [
+  { id:'ticket', icon:'🎟️', name:'تیکت کازینو',   unit:'هر ۱۰۰۰ عدد', old:17000, price:16500 },
+  { id:'gold',   icon:'🎫', name:'تیکت طلایی',    unit:'',            old:20000, price:19700 },
+  { id:'dice',   icon:'🎲', name:'تاس',           unit:'',            old:15000, price:9999  },
+  { id:'points', icon:'🏆', name:'امتیاز کازینو', unit:'هر ۱۰۰۰ عدد', old:17000, price:15000 },
+  { id:'vip',    icon:'👑', name:'رنک VIP یکماهه',unit:'',            old:80000, price:69900 }
+];
+
+const SELLER = 'yellow_elite';
+const cart = {};   // { productId: qty }
+
+const fmt = n => n.toLocaleString('en-US');
+const $   = s => document.querySelector(s);
+
+/* ================= رندر محصولات ================= */
+function renderProducts(){
+  $('#productGrid').innerHTML = PRODUCTS.map(p => {
+    const off = Math.round((1 - p.price / p.old) * 100);
+    return `
+    <div class="card" data-id="${p.id}">
+      ${off >= 1 ? `<span class="badge">${off}٪ تخفیف</span>` : ''}
+      <div class="card-top">
+        <div class="card-icon">${p.icon}</div>
+        <div class="card-name">
+          ${p.name}
+          ${p.unit ? `<span class="card-unit">${p.unit}</span>` : ''}
+        </div>
+      </div>
+      <div class="price-row">
+        <span class="price-old">${fmt(p.old)}</span>
+        <span class="price-new">${fmt(p.price)} <small>تومان</small></span>
+      </div>
+      <div class="card-foot">
+        <div class="stepper">
+          <button type="button" data-act="minus">−</button>
+          <input type="number" value="1" min="1" data-qty>
+          <button type="button" data-act="plus">+</button>
+        </div>
+        <button class="btn-add" data-act="add">افزودن</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ================= رویدادهای کارت محصول ================= */
+$('#productGrid').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const card  = btn.closest('.card');
+  const input = card.querySelector('[data-qty]');
+  const act   = btn.dataset.act;
+
+  if (act === 'minus') input.value = Math.max(1, (+input.value || 1) - 1);
+  if (act === 'plus')  input.value = (+input.value || 0) + 1;
+  if (act === 'add') {
+    const qty = Math.max(1, parseInt(input.value) || 1);
+    addToCart(card.dataset.id, qty);
+    input.value = 1;
+  }
+});
+
+$('#productGrid').addEventListener('change', e => {
+  if (e.target.matches('[data-qty]')) {
+    e.target.value = Math.max(1, parseInt(e.target.value) || 1);
+  }
+});
+
+/* ================= عملیات سبد ================= */
+function addToCart(id, qty){
+  cart[id] = (cart[id] || 0) + qty;
+  renderOrder();
+  const p = PRODUCTS.find(x => x.id === id);
+  toast(`✅ ${qty} عدد «${p.name}» اضافه شد`);
+}
+
+function setQty(id, qty){
+  if (qty <= 0) delete cart[id];
+  else cart[id] = qty;
+  renderOrder();
+}
+
+function totalPrice(){
+  return Object.keys(cart).reduce((sum, id) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    return sum + p.price * cart[id];
+  }, 0);
+}
+
+function activeIds(){
+  return Object.keys(cart).filter(id => cart[id] > 0);
+}
+
+/* ================= رندر لیست سفارش ================= */
+function renderOrder(){
+  const list = $('#orderList');
+  const ids  = activeIds();
+
+  if (!ids.length){
+    list.innerHTML = '<p class="empty">🛒 هنوز چیزی به سفارش اضافه نکردی</p>';
+  } else {
+    list.innerHTML = ids.map(id => {
+      const p = PRODUCTS.find(x => x.id === id);
+      const q = cart[id];
+      return `
+      <div class="order-item" data-id="${id}">
+        <span class="oi-icon">${p.icon}</span>
+        <div class="oi-info">
+          <div class="oi-name">${p.name}</div>
+          <div class="oi-price">${fmt(p.price * q)} تومان</div>
+        </div>
+        <div class="stepper">
+          <button type="button" data-oact="minus">−</button>
+          <input type="number" value="${q}" min="1" data-oqty>
+          <button type="button" data-oact="plus">+</button>
+        </div>
+        <button class="oi-del" data-oact="del" title="حذف">✕</button>
+      </div>`;
+    }).join('');
+  }
+
+  $('#totalPrice').textContent = fmt(totalPrice()) + ' تومان';
+  $('#sendBtn').disabled = ids.length === 0;
+  renderCopyBox();
+}
+
+/* ================= رویدادهای لیست سفارش ================= */
+$('#orderList').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const item = btn.closest('.order-item');
+  const id   = item.dataset.id;
+  const act  = btn.dataset.oact;
+
+  if (act === 'minus') setQty(id, (cart[id] || 1) - 1);
+  if (act === 'plus')  setQty(id, (cart[id] || 0) + 1);
+  if (act === 'del')   setQty(id, 0);
+});
+
+$('#orderList').addEventListener('change', e => {
+  if (e.target.matches('[data-oqty]')){
+    const item = e.target.closest('.order-item');
+    setQty(item.dataset.id, Math.max(1, parseInt(e.target.value) || 1));
+  }
+});
+
+/* ================= ساخت متن سفارش ================= */
+function buildOrderText(){
+  const ids = activeIds();
+  if (!ids.length) return '';
+
+  const lines = [];
+  lines.push('🎰 CHAT ZONE CASINO SHOP 🎰');
+  lines.push('◈ ━━━ Chat Zone ━━━ ◈');
+  lines.push('🛒 لیست سفارش:');
+  lines.push('');
+
+  ids.forEach(id => {
+    const p = PRODUCTS.find(x => x.id === id);
+    const q = cart[id];
+    const unit = p.unit ? ` (${p.unit})` : '';
+    lines.push(`${p.icon} ${p.name}${unit} × ${q} = ${fmt(p.price * q)} تومان`);
+  });
+
+  lines.push('');
+  lines.push('◈ ━━━ Chat Zone ━━━ ◈');
+  lines.push(`💰 مجموع کل: ${fmt(totalPrice())} تومان`);
+
+  return lines.join('\n');
+}
+
+/* ================= باکس کپی ================= */
+function renderCopyBox(){
+  const box  = $('#copyBox');
+  const text = buildOrderText();
+
+  if (!text){
+    box.textContent = '— هنوز سفارشی نداری —';
+    box.classList.add('placeholder');
+  } else {
+    box.textContent = text;
+    box.classList.remove('placeholder');
+  }
+  box.classList.remove('copied');
+}
+
+$('#copyBox').addEventListener('click', async () => {
+  const text = buildOrderText();
+  if (!text){ toast('⚠️ اول یه محصول انتخاب کن'); return; }
+
+  const ok = await copyText(text);
+  if (ok){
+    $('#copyBox').classList.add('copied');
+    toast('✅ متن سفارش کپی شد');
+    setTimeout(() => $('#copyBox').classList.remove('copied'), 1100);
+  } else {
+    toast('❌ کپی نشد، دستی انتخاب کن');
+  }
+});
+
+$('#copyBtn').addEventListener('click', async () => {
+  const text = buildOrderText();
+  if (!text){ toast('⚠️ اول یه محصول انتخاب کن'); return; }
+  const ok = await copyText(text);
+  toast(ok ? '📋 کپی شد!' : '❌ کپی نشد');
+});
+
+/* ================= ارسال به فروشنده ================= */
+$('#sendBtn').addEventListener('click', () => {
+  const text = buildOrderText();
+  if (!text){ toast('⚠️ سفارش خالیه!'); return; }
+
+  const url = 'https://rubika.ir/' + SELLER + '?text=' + encodeURIComponent(text);
+  window.open(url, '_blank');
+  toast('🚀 در حال انتقال به پیوی فروشنده...');
+});
+
+/* ================= ابزارها ================= */
+async function copyText(text){
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (err) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity  = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ================= شروع ================= */
+renderProducts();
+renderOrder();
+</script>
+</body>
+</html>
